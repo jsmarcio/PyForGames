@@ -1,4 +1,8 @@
-from jogos import forca, adivinhacao
+try:
+    from . import forca, adivinhacao
+except ImportError:
+    import forca
+    import adivinhacao
 
 
 def escolhe_jogo():
@@ -8,7 +12,12 @@ def escolhe_jogo():
 
     print("(1) Forca (2) Adivinhação")
 
-    jogo = int(input("Qual jogo? "))
+    jogo = None
+    while jogo not in (1, 2):
+        try:
+            jogo = int(input("Qual jogo? "))
+        except ValueError:
+            print("Digite 1 ou 2.")
 
     if jogo == 1:
         print("Jogando forca")

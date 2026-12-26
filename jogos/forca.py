@@ -1,3 +1,4 @@
+import os
 import random
 
 
@@ -44,10 +45,12 @@ def imprime_mensagem_abertura():
 
 def carrega_palavra_secreta():
     palavras = []
-    with open("palavras.txt") as arquivo:
+    caminho = os.path.join(os.path.dirname(os.path.abspath(__file__)), "palavras.txt")
+    with open(caminho, encoding="utf-8") as arquivo:
         for linha in arquivo:
             linha = linha.strip()
-            palavras.append(linha)
+            if linha:
+                palavras.append(linha)
 
     numero = random.randrange(0, len(palavras))
     palavra_secreta = palavras[numero].upper()
